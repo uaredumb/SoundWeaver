@@ -1,0 +1,1369 @@
+{
+  "$schema": "./sound-library.schema.json",
+  "manifestVersion": "2.0.0",
+  "description": "SoundWeaver real sound-effect library. Entries are REAL, pre-rendered audio files bundled with the skill (assets/sounds/*.wav) and also available inlined as base64 (assets/sounds.inline.js) so they work with zero setup. Swap in recorded CC0 files (Kenney/Material) anytime by replacing the file and updating labels. Labels are the source of truth the AI reasons over -- keep them accurate.",
+  "labelingGuide": {
+    "purpose": "The AI picks sounds purely from these labels; treat each as a precise verbal description for someone who cannot listen.",
+    "requiredFields": [
+      "id",
+      "file",
+      "format",
+      "category",
+      "tone",
+      "character",
+      "durationMs",
+      "intensity",
+      "energy",
+      "feeling",
+      "bestContexts",
+      "avoidContexts",
+      "recommendedVolume"
+    ],
+    "vocabularies": {
+      "tone": [
+        "soft",
+        "sharp",
+        "warm",
+        "bright",
+        "dark",
+        "neutral",
+        "crisp",
+        "muted"
+      ],
+      "character": [
+        "subtle",
+        "impactful",
+        "clean",
+        "premium",
+        "minimal",
+        "playful",
+        "mechanical",
+        "organic",
+        "digital",
+        "tactile",
+        "airy",
+        "punchy"
+      ],
+      "intensity": [
+        "barely-there",
+        "low",
+        "medium",
+        "medium-high",
+        "high"
+      ]
+    },
+    "rules": [
+      "Every file must exist on disk (assets/sounds/*.wav) or be present in sounds.inline.js.",
+      "Prefer ultra-short/short sounds for high-frequency events (click, hover, tap, toggle).",
+      "Fill EVERY required field. A partially-labeled sound is unusable by the AI.",
+      "Keep paired sounds symmetric (on/off, open/close, sent/received)."
+    ]
+  },
+  "sounds": [
+    {
+      "id": "click-soft-tap",
+      "file": "assets/sounds/click-soft-tap.wav",
+      "format": "wav",
+      "category": "click",
+      "tone": "soft",
+      "character": "subtle",
+      "durationMs": 55,
+      "durationBand": "ultra-short (<80ms)",
+      "intensity": "low",
+      "energy": "Gentle rounded pad-press, almost no attack.",
+      "feeling": "Reassuring low-key 'I heard you'.",
+      "bestContexts": [
+        "secondary buttons",
+        "list selection",
+        "tab switches",
+        "general clicks"
+      ],
+      "avoidContexts": [
+        "celebrations",
+        "destructive actions"
+      ],
+      "recommendedVolume": 0.35,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "click-crisp-primary",
+      "file": "assets/sounds/click-crisp-primary.wav",
+      "format": "wav",
+      "category": "click",
+      "tone": "crisp",
+      "character": "premium",
+      "durationMs": 50,
+      "durationBand": "ultra-short (<80ms)",
+      "intensity": "medium",
+      "energy": "Tight clean transient with a short polished tail.",
+      "feeling": "Confident and high-end.",
+      "bestContexts": [
+        "primary CTA",
+        "hero buttons",
+        "Continue/Next",
+        "checkout"
+      ],
+      "avoidContexts": [
+        "rapid repeats",
+        "hover"
+      ],
+      "recommendedVolume": 0.42,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "click-deep",
+      "file": "assets/sounds/click-deep.wav",
+      "format": "wav",
+      "category": "click",
+      "tone": "dark",
+      "character": "punchy",
+      "durationMs": 80,
+      "durationBand": "short (80-200ms)",
+      "intensity": "medium",
+      "energy": "Low rounded thump with body.",
+      "feeling": "Weighty and substantial.",
+      "bestContexts": [
+        "large primary buttons",
+        "confirm on dark UI",
+        "add to cart"
+      ],
+      "avoidContexts": [
+        "high-frequency clicks",
+        "hover"
+      ],
+      "recommendedVolume": 0.4,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "tap-ui-tick",
+      "file": "assets/sounds/tap-ui-tick.wav",
+      "format": "wav",
+      "category": "tap",
+      "tone": "neutral",
+      "character": "minimal",
+      "durationMs": 30,
+      "durationBand": "ultra-short (<80ms)",
+      "intensity": "barely-there",
+      "energy": "A single dry tick, no resonance.",
+      "feeling": "Neutral micro-feedback.",
+      "bestContexts": [
+        "keypad",
+        "stepper +/-",
+        "segmented control",
+        "pagination"
+      ],
+      "avoidContexts": [
+        "confirmations",
+        "errors"
+      ],
+      "recommendedVolume": 0.3,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "tap-light",
+      "file": "assets/sounds/tap-light.wav",
+      "format": "wav",
+      "category": "tap",
+      "tone": "soft",
+      "character": "minimal",
+      "durationMs": 35,
+      "durationBand": "ultra-short (<80ms)",
+      "intensity": "barely-there",
+      "energy": "Feather-light short blip.",
+      "feeling": "Barely-there touch feedback.",
+      "bestContexts": [
+        "very frequent taps",
+        "inline toggles",
+        "chips"
+      ],
+      "avoidContexts": [
+        "important actions",
+        "errors"
+      ],
+      "recommendedVolume": 0.28,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "hover-airy-brush",
+      "file": "assets/sounds/hover-airy-brush.wav",
+      "format": "wav",
+      "category": "hover",
+      "tone": "bright",
+      "character": "airy",
+      "durationMs": 100,
+      "durationBand": "short (80-200ms)",
+      "intensity": "barely-there",
+      "energy": "Light rising sweep with a soft shimmer.",
+      "feeling": "Delicate anticipation.",
+      "bestContexts": [
+        "nav hover",
+        "card hover",
+        "premium sites"
+      ],
+      "avoidContexts": [
+        "mobile/touch",
+        "dense lists"
+      ],
+      "recommendedVolume": 0.2,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "hover-soft",
+      "file": "assets/sounds/hover-soft.wav",
+      "format": "wav",
+      "category": "hover",
+      "tone": "soft",
+      "character": "subtle",
+      "durationMs": 90,
+      "durationBand": "short (80-200ms)",
+      "intensity": "barely-there",
+      "energy": "Soft short two-partial swell.",
+      "feeling": "A quiet whisper of interactivity.",
+      "bestContexts": [
+        "menu focus",
+        "button hover",
+        "subtle UIs"
+      ],
+      "avoidContexts": [
+        "mobile/touch",
+        "clicks"
+      ],
+      "recommendedVolume": 0.18,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "toggle-switch-on",
+      "file": "assets/sounds/toggle-switch-on.wav",
+      "format": "wav",
+      "category": "toggle",
+      "tone": "crisp",
+      "character": "tactile",
+      "durationMs": 110,
+      "durationBand": "short (80-200ms)",
+      "intensity": "medium",
+      "energy": "Two-stage upward click like a hardware switch.",
+      "feeling": "Satisfying 'it engaged'.",
+      "bestContexts": [
+        "toggle ON",
+        "enable setting",
+        "accordion expand"
+      ],
+      "avoidContexts": [
+        "turning OFF",
+        "errors"
+      ],
+      "recommendedVolume": 0.4,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "toggle-switch-off",
+      "file": "assets/sounds/toggle-switch-off.wav",
+      "format": "wav",
+      "category": "toggle",
+      "tone": "muted",
+      "character": "tactile",
+      "durationMs": 110,
+      "durationBand": "short (80-200ms)",
+      "intensity": "low",
+      "energy": "Lower downward click, mirror of the on-switch.",
+      "feeling": "Calm 'disengaged'.",
+      "bestContexts": [
+        "toggle OFF",
+        "disable setting",
+        "accordion collapse"
+      ],
+      "avoidContexts": [
+        "turning ON",
+        "success"
+      ],
+      "recommendedVolume": 0.38,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "switch-hard-on",
+      "file": "assets/sounds/switch-hard-on.wav",
+      "format": "wav",
+      "category": "toggle",
+      "tone": "crisp",
+      "character": "mechanical",
+      "durationMs": 70,
+      "durationBand": "ultra-short (<80ms)",
+      "intensity": "medium-high",
+      "energy": "Chunky noisy switch throw with a low tone.",
+      "feeling": "Physical, decisive engage.",
+      "bestContexts": [
+        "hardware-style toggles",
+        "power on",
+        "mode switch"
+      ],
+      "avoidContexts": [
+        "subtle UIs",
+        "high-frequency"
+      ],
+      "recommendedVolume": 0.42,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "switch-hard-off",
+      "file": "assets/sounds/switch-hard-off.wav",
+      "format": "wav",
+      "category": "toggle",
+      "tone": "dark",
+      "character": "mechanical",
+      "durationMs": 70,
+      "durationBand": "ultra-short (<80ms)",
+      "intensity": "medium",
+      "energy": "Chunky lower switch release.",
+      "feeling": "Physical, decisive disengage.",
+      "bestContexts": [
+        "hardware-style toggles",
+        "power off"
+      ],
+      "avoidContexts": [
+        "subtle UIs",
+        "success"
+      ],
+      "recommendedVolume": 0.4,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "checkbox-check",
+      "file": "assets/sounds/checkbox-check.wav",
+      "format": "wav",
+      "category": "toggle",
+      "tone": "bright",
+      "character": "clean",
+      "durationMs": 90,
+      "durationBand": "short (80-200ms)",
+      "intensity": "low",
+      "energy": "Two quick rising blips.",
+      "feeling": "Crisp 'checked'.",
+      "bestContexts": [
+        "checkbox on",
+        "multi-select add",
+        "task done tick"
+      ],
+      "avoidContexts": [
+        "errors",
+        "unchecking"
+      ],
+      "recommendedVolume": 0.35,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "checkbox-uncheck",
+      "file": "assets/sounds/checkbox-uncheck.wav",
+      "format": "wav",
+      "category": "toggle",
+      "tone": "neutral",
+      "character": "clean",
+      "durationMs": 90,
+      "durationBand": "short (80-200ms)",
+      "intensity": "low",
+      "energy": "Two quick falling blips.",
+      "feeling": "Crisp 'unchecked'.",
+      "bestContexts": [
+        "checkbox off",
+        "multi-select remove"
+      ],
+      "avoidContexts": [
+        "errors",
+        "checking"
+      ],
+      "recommendedVolume": 0.33,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "select-item",
+      "file": "assets/sounds/select-item.wav",
+      "format": "wav",
+      "category": "select",
+      "tone": "crisp",
+      "character": "clean",
+      "durationMs": 60,
+      "durationBand": "ultra-short (<80ms)",
+      "intensity": "low",
+      "energy": "Clean two-partial select blip.",
+      "feeling": "Precise 'picked'.",
+      "bestContexts": [
+        "option select",
+        "radio choose",
+        "menu item pick"
+      ],
+      "avoidContexts": [
+        "hover",
+        "errors"
+      ],
+      "recommendedVolume": 0.35,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "nav-forward",
+      "file": "assets/sounds/nav-forward.wav",
+      "format": "wav",
+      "category": "transition",
+      "tone": "neutral",
+      "character": "clean",
+      "durationMs": 120,
+      "durationBand": "short (80-200ms)",
+      "intensity": "low",
+      "energy": "Rising short glide.",
+      "feeling": "Moving forward/deeper.",
+      "bestContexts": [
+        "next step",
+        "forward nav",
+        "wizard advance"
+      ],
+      "avoidContexts": [
+        "errors",
+        "back nav"
+      ],
+      "recommendedVolume": 0.35,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "nav-back",
+      "file": "assets/sounds/nav-back.wav",
+      "format": "wav",
+      "category": "transition",
+      "tone": "neutral",
+      "character": "clean",
+      "durationMs": 120,
+      "durationBand": "short (80-200ms)",
+      "intensity": "low",
+      "energy": "Falling short glide.",
+      "feeling": "Going back/up.",
+      "bestContexts": [
+        "back button",
+        "previous step",
+        "dismiss to parent"
+      ],
+      "avoidContexts": [
+        "errors",
+        "forward nav"
+      ],
+      "recommendedVolume": 0.33,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "tab-switch",
+      "file": "assets/sounds/tab-switch.wav",
+      "format": "wav",
+      "category": "select",
+      "tone": "neutral",
+      "character": "clean",
+      "durationMs": 70,
+      "durationBand": "ultra-short (<80ms)",
+      "intensity": "low",
+      "energy": "Compact two-partial blip.",
+      "feeling": "Light lateral movement.",
+      "bestContexts": [
+        "tab change",
+        "segment switch",
+        "view toggle"
+      ],
+      "avoidContexts": [
+        "errors",
+        "celebrations"
+      ],
+      "recommendedVolume": 0.32,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "success-subtle-ping",
+      "file": "assets/sounds/success-subtle-ping.wav",
+      "format": "wav",
+      "category": "success",
+      "tone": "bright",
+      "character": "minimal",
+      "durationMs": 220,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "low",
+      "energy": "Single clean upward ping (E6+octave).",
+      "feeling": "Quiet positive confirmation.",
+      "bestContexts": [
+        "autosave",
+        "added to cart",
+        "copy success",
+        "inline save"
+      ],
+      "avoidContexts": [
+        "big milestones",
+        "errors"
+      ],
+      "recommendedVolume": 0.38,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "success-warm-chime",
+      "file": "assets/sounds/success-warm-chime.wav",
+      "format": "wav",
+      "category": "success",
+      "tone": "warm",
+      "character": "premium",
+      "durationMs": 360,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "medium-high",
+      "energy": "Warm C-E-G rising chime.",
+      "feeling": "Rewarding 'you did it', tasteful.",
+      "bestContexts": [
+        "form submitted",
+        "payment complete",
+        "task done",
+        "onboarding step"
+      ],
+      "avoidContexts": [
+        "high-frequency",
+        "minor clicks"
+      ],
+      "recommendedVolume": 0.48,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "success-celebrate",
+      "file": "assets/sounds/success-celebrate.wav",
+      "format": "wav",
+      "category": "success",
+      "tone": "warm",
+      "character": "playful",
+      "durationMs": 440,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "medium-high",
+      "energy": "Four-note rising major arpeggio.",
+      "feeling": "Joyful celebration.",
+      "bestContexts": [
+        "milestone reached",
+        "signup complete",
+        "big win"
+      ],
+      "avoidContexts": [
+        "routine actions",
+        "errors"
+      ],
+      "recommendedVolume": 0.5,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "loading-complete-chord",
+      "file": "assets/sounds/loading-complete-chord.wav",
+      "format": "wav",
+      "category": "loading-complete",
+      "tone": "warm",
+      "character": "clean",
+      "durationMs": 500,
+      "durationBand": "long (500-1200ms)",
+      "intensity": "medium",
+      "energy": "Soft resolving major chord.",
+      "feeling": "Relief and completion.",
+      "bestContexts": [
+        "long upload done",
+        "export finished",
+        "sync complete",
+        "job done"
+      ],
+      "avoidContexts": [
+        "quick actions",
+        "high-frequency"
+      ],
+      "recommendedVolume": 0.42,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "error-soft-thud",
+      "file": "assets/sounds/error-soft-thud.wav",
+      "format": "wav",
+      "category": "error",
+      "tone": "dark",
+      "character": "subtle",
+      "durationMs": 270,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "medium",
+      "energy": "Low muted descending double-tone.",
+      "feeling": "Gentle 'that didn't work'.",
+      "bestContexts": [
+        "form validation fail",
+        "invalid input",
+        "inline field error"
+      ],
+      "avoidContexts": [
+        "success",
+        "neutral clicks"
+      ],
+      "recommendedVolume": 0.4,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "error-sharp-alert",
+      "file": "assets/sounds/error-sharp-alert.wav",
+      "format": "wav",
+      "category": "error",
+      "tone": "sharp",
+      "character": "impactful",
+      "durationMs": 300,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "high",
+      "energy": "Buzzy tremolo alert tone.",
+      "feeling": "Serious 'stop, wrong'.",
+      "bestContexts": [
+        "critical error",
+        "failed payment",
+        "blocked destructive action"
+      ],
+      "avoidContexts": [
+        "minor validation",
+        "high-frequency"
+      ],
+      "recommendedVolume": 0.45,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "warning-buzz",
+      "file": "assets/sounds/warning-buzz.wav",
+      "format": "wav",
+      "category": "warning",
+      "tone": "sharp",
+      "character": "impactful",
+      "durationMs": 250,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "medium-high",
+      "energy": "Medium buzzy warning tone.",
+      "feeling": "Caution, attention needed.",
+      "bestContexts": [
+        "warning banner",
+        "risky action prompt",
+        "limit reached"
+      ],
+      "avoidContexts": [
+        "routine success",
+        "clicks"
+      ],
+      "recommendedVolume": 0.42,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "invalid-thunk",
+      "file": "assets/sounds/invalid-thunk.wav",
+      "format": "wav",
+      "category": "error",
+      "tone": "dark",
+      "character": "subtle",
+      "durationMs": 130,
+      "durationBand": "short (80-200ms)",
+      "intensity": "medium",
+      "energy": "Very low short thunk.",
+      "feeling": "Blunt 'nope'.",
+      "bestContexts": [
+        "disabled action attempt",
+        "invalid drop",
+        "boundary hit"
+      ],
+      "avoidContexts": [
+        "success",
+        "navigation"
+      ],
+      "recommendedVolume": 0.4,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "notification-gentle-bell",
+      "file": "assets/sounds/notification-gentle-bell.wav",
+      "format": "wav",
+      "category": "notification",
+      "tone": "warm",
+      "character": "clean",
+      "durationMs": 550,
+      "durationBand": "long (500-1200ms)",
+      "intensity": "medium",
+      "energy": "Soft inharmonic bell with smooth tail.",
+      "feeling": "Friendly 'something new'.",
+      "bestContexts": [
+        "in-app notification",
+        "toast appears",
+        "background event"
+      ],
+      "avoidContexts": [
+        "rapid-fire events",
+        "errors"
+      ],
+      "recommendedVolume": 0.42,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "notification-ding",
+      "file": "assets/sounds/notification-ding.wav",
+      "format": "wav",
+      "category": "notification",
+      "tone": "bright",
+      "character": "clean",
+      "durationMs": 350,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "medium",
+      "energy": "Bright two-partial ding.",
+      "feeling": "Clear, cheerful alert.",
+      "bestContexts": [
+        "new alert",
+        "reminder fired",
+        "standout notification"
+      ],
+      "avoidContexts": [
+        "frequent events",
+        "errors"
+      ],
+      "recommendedVolume": 0.42,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "message-incoming-pop",
+      "file": "assets/sounds/message-incoming-pop.wav",
+      "format": "wav",
+      "category": "message",
+      "tone": "bright",
+      "character": "playful",
+      "durationMs": 160,
+      "durationBand": "short (80-200ms)",
+      "intensity": "medium",
+      "energy": "Rounded rising bloop.",
+      "feeling": "A chat message landed.",
+      "bestContexts": [
+        "incoming chat",
+        "new comment",
+        "presence ping"
+      ],
+      "avoidContexts": [
+        "enterprise restraint",
+        "sent messages"
+      ],
+      "recommendedVolume": 0.4,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "message-sent-swish",
+      "file": "assets/sounds/message-sent-swish.wav",
+      "format": "wav",
+      "category": "message",
+      "tone": "crisp",
+      "character": "clean",
+      "durationMs": 180,
+      "durationBand": "short (80-200ms)",
+      "intensity": "low",
+      "energy": "Quick airy outward swish.",
+      "feeling": "'Off it goes'.",
+      "bestContexts": [
+        "message sent",
+        "comment posted",
+        "DM dispatched"
+      ],
+      "avoidContexts": [
+        "incoming messages",
+        "errors"
+      ],
+      "recommendedVolume": 0.35,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "mention-pop",
+      "file": "assets/sounds/mention-pop.wav",
+      "format": "wav",
+      "category": "message",
+      "tone": "bright",
+      "character": "playful",
+      "durationMs": 120,
+      "durationBand": "short (80-200ms)",
+      "intensity": "medium",
+      "energy": "Short rising pop.",
+      "feeling": "'You were mentioned'.",
+      "bestContexts": [
+        "@mention",
+        "reaction to you",
+        "direct ping"
+      ],
+      "avoidContexts": [
+        "bulk events",
+        "errors"
+      ],
+      "recommendedVolume": 0.4,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "modal-open-rise",
+      "file": "assets/sounds/modal-open-rise.wav",
+      "format": "wav",
+      "category": "modal-open",
+      "tone": "warm",
+      "character": "clean",
+      "durationMs": 260,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "low",
+      "energy": "Gentle upward swell.",
+      "feeling": "Something rising into focus.",
+      "bestContexts": [
+        "modal opens",
+        "dialog appears",
+        "sheet up"
+      ],
+      "avoidContexts": [
+        "closing",
+        "high-frequency"
+      ],
+      "recommendedVolume": 0.34,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "modal-close-fall",
+      "file": "assets/sounds/modal-close-fall.wav",
+      "format": "wav",
+      "category": "modal-close",
+      "tone": "muted",
+      "character": "clean",
+      "durationMs": 240,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "low",
+      "energy": "Soft downward settle.",
+      "feeling": "Dismissed and receding.",
+      "bestContexts": [
+        "modal closes",
+        "dialog dismissed",
+        "sheet down"
+      ],
+      "avoidContexts": [
+        "opening",
+        "errors"
+      ],
+      "recommendedVolume": 0.32,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "drawer-open",
+      "file": "assets/sounds/drawer-open.wav",
+      "format": "wav",
+      "category": "transition",
+      "tone": "neutral",
+      "character": "organic",
+      "durationMs": 300,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "low",
+      "energy": "Airy slide with a low rising tone.",
+      "feeling": "A panel sliding in.",
+      "bestContexts": [
+        "side drawer open",
+        "nav panel in",
+        "filter panel"
+      ],
+      "avoidContexts": [
+        "closing",
+        "clicks"
+      ],
+      "recommendedVolume": 0.32,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "drawer-close",
+      "file": "assets/sounds/drawer-close.wav",
+      "format": "wav",
+      "category": "transition",
+      "tone": "muted",
+      "character": "organic",
+      "durationMs": 300,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "low",
+      "energy": "Airy slide with a low falling tone.",
+      "feeling": "A panel sliding away.",
+      "bestContexts": [
+        "side drawer close",
+        "nav panel out"
+      ],
+      "avoidContexts": [
+        "opening",
+        "success"
+      ],
+      "recommendedVolume": 0.3,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "popover-pop",
+      "file": "assets/sounds/popover-pop.wav",
+      "format": "wav",
+      "category": "pop",
+      "tone": "bright",
+      "character": "clean",
+      "durationMs": 80,
+      "durationBand": "short (80-200ms)",
+      "intensity": "low",
+      "energy": "Quick rising pop.",
+      "feeling": "A small overlay appears.",
+      "bestContexts": [
+        "popover open",
+        "tooltip appear",
+        "context menu"
+      ],
+      "avoidContexts": [
+        "closing",
+        "errors"
+      ],
+      "recommendedVolume": 0.35,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "dropdown-open",
+      "file": "assets/sounds/dropdown-open.wav",
+      "format": "wav",
+      "category": "pop",
+      "tone": "neutral",
+      "character": "clean",
+      "durationMs": 100,
+      "durationBand": "short (80-200ms)",
+      "intensity": "low",
+      "energy": "Short rising blip.",
+      "feeling": "A menu expands.",
+      "bestContexts": [
+        "dropdown open",
+        "combobox expand",
+        "select open"
+      ],
+      "avoidContexts": [
+        "closing",
+        "errors"
+      ],
+      "recommendedVolume": 0.33,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "transition-smooth-whoosh",
+      "file": "assets/sounds/transition-smooth-whoosh.wav",
+      "format": "wav",
+      "category": "whoosh",
+      "tone": "neutral",
+      "character": "airy",
+      "durationMs": 350,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "low",
+      "energy": "Soft filtered-noise sweep, rises then settles.",
+      "feeling": "Motion and continuity.",
+      "bestContexts": [
+        "page/route transition",
+        "panel slide-in",
+        "carousel advance"
+      ],
+      "avoidContexts": [
+        "static clicks",
+        "confirmations"
+      ],
+      "recommendedVolume": 0.3,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "whoosh-short",
+      "file": "assets/sounds/whoosh-short.wav",
+      "format": "wav",
+      "category": "whoosh",
+      "tone": "bright",
+      "character": "airy",
+      "durationMs": 280,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "low",
+      "energy": "Fast noise sweep up then down.",
+      "feeling": "Quick motion accent.",
+      "bestContexts": [
+        "fast transition",
+        "element fly-in",
+        "quick slide"
+      ],
+      "avoidContexts": [
+        "frequent events",
+        "errors"
+      ],
+      "recommendedVolume": 0.32,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "swipe",
+      "file": "assets/sounds/swipe.wav",
+      "format": "wav",
+      "category": "swipe",
+      "tone": "neutral",
+      "character": "clean",
+      "durationMs": 180,
+      "durationBand": "short (80-200ms)",
+      "intensity": "low",
+      "energy": "Downward filtered swipe.",
+      "feeling": "A quick swipe gesture.",
+      "bestContexts": [
+        "swipe action",
+        "dismiss card",
+        "carousel swipe"
+      ],
+      "avoidContexts": [
+        "confirmations",
+        "errors"
+      ],
+      "recommendedVolume": 0.32,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "transition-glide",
+      "file": "assets/sounds/transition-glide.wav",
+      "format": "wav",
+      "category": "transition",
+      "tone": "warm",
+      "character": "clean",
+      "durationMs": 300,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "low",
+      "energy": "Noise sweep plus a rising tone.",
+      "feeling": "Smooth guided movement.",
+      "bestContexts": [
+        "route change",
+        "step transition",
+        "hero reveal"
+      ],
+      "avoidContexts": [
+        "clicks",
+        "errors"
+      ],
+      "recommendedVolume": 0.32,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "delete-soft-swipe",
+      "file": "assets/sounds/delete-soft-swipe.wav",
+      "format": "wav",
+      "category": "delete",
+      "tone": "dark",
+      "character": "clean",
+      "durationMs": 200,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "medium",
+      "energy": "Downward swipe with a falling tone.",
+      "feeling": "Something removed, decisive.",
+      "bestContexts": [
+        "delete list item",
+        "remove tag",
+        "clear entry",
+        "swipe-to-delete"
+      ],
+      "avoidContexts": [
+        "adding",
+        "success"
+      ],
+      "recommendedVolume": 0.4,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "trash-crumple",
+      "file": "assets/sounds/trash-crumple.wav",
+      "format": "wav",
+      "category": "delete",
+      "tone": "dark",
+      "character": "organic",
+      "durationMs": 280,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "medium",
+      "energy": "Textured crumple burst.",
+      "feeling": "Trashed / crumpled away.",
+      "bestContexts": [
+        "move to trash",
+        "permanent delete",
+        "discard draft"
+      ],
+      "avoidContexts": [
+        "adding",
+        "success"
+      ],
+      "recommendedVolume": 0.4,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "coin-collect",
+      "file": "assets/sounds/coin-collect.wav",
+      "format": "wav",
+      "category": "coin",
+      "tone": "bright",
+      "character": "playful",
+      "durationMs": 220,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "medium-high",
+      "energy": "Bright two-note metallic ring.",
+      "feeling": "Reward earned.",
+      "bestContexts": [
+        "earn points/XP",
+        "reward pickup",
+        "currency gained"
+      ],
+      "avoidContexts": [
+        "enterprise tone",
+        "errors"
+      ],
+      "recommendedVolume": 0.42,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "coin-double",
+      "file": "assets/sounds/coin-double.wav",
+      "format": "wav",
+      "category": "coin",
+      "tone": "bright",
+      "character": "playful",
+      "durationMs": 460,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "medium-high",
+      "energy": "Two coin rings in quick succession.",
+      "feeling": "Bonus / double reward.",
+      "bestContexts": [
+        "combo reward",
+        "bonus points",
+        "streak bump"
+      ],
+      "avoidContexts": [
+        "serious tone",
+        "errors"
+      ],
+      "recommendedVolume": 0.42,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "xp-up",
+      "file": "assets/sounds/xp-up.wav",
+      "format": "wav",
+      "category": "coin",
+      "tone": "bright",
+      "character": "playful",
+      "durationMs": 280,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "medium",
+      "energy": "Fast four-note rising sparkle.",
+      "feeling": "Progress / XP gained.",
+      "bestContexts": [
+        "XP increase",
+        "progress bar fill",
+        "tier progress"
+      ],
+      "avoidContexts": [
+        "enterprise tone",
+        "errors"
+      ],
+      "recommendedVolume": 0.4,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "confirm-unlock",
+      "file": "assets/sounds/confirm-unlock.wav",
+      "format": "wav",
+      "category": "unlock",
+      "tone": "crisp",
+      "character": "premium",
+      "durationMs": 270,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "medium-high",
+      "energy": "Latch noise then a warm resolving tone.",
+      "feeling": "'Access granted'.",
+      "bestContexts": [
+        "successful login",
+        "unlock feature",
+        "verification complete",
+        "achievement unlock"
+      ],
+      "avoidContexts": [
+        "routine clicks",
+        "errors"
+      ],
+      "recommendedVolume": 0.45,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "achievement",
+      "file": "assets/sounds/achievement.wav",
+      "format": "wav",
+      "category": "unlock",
+      "tone": "warm",
+      "character": "premium",
+      "durationMs": 500,
+      "durationBand": "long (500-1200ms)",
+      "intensity": "medium-high",
+      "energy": "Five-note triumphant rising arpeggio.",
+      "feeling": "Big achievement earned.",
+      "bestContexts": [
+        "badge unlocked",
+        "trophy earned",
+        "major milestone"
+      ],
+      "avoidContexts": [
+        "routine actions",
+        "errors"
+      ],
+      "recommendedVolume": 0.5,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "level-up",
+      "file": "assets/sounds/level-up.wav",
+      "format": "wav",
+      "category": "unlock",
+      "tone": "warm",
+      "character": "playful",
+      "durationMs": 450,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "medium-high",
+      "energy": "Five-note bright ascending run.",
+      "feeling": "Leveling up.",
+      "bestContexts": [
+        "level up",
+        "rank increase",
+        "upgrade complete"
+      ],
+      "avoidContexts": [
+        "routine actions",
+        "errors"
+      ],
+      "recommendedVolume": 0.5,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "pop-bubble",
+      "file": "assets/sounds/pop-bubble.wav",
+      "format": "wav",
+      "category": "pop",
+      "tone": "bright",
+      "character": "playful",
+      "durationMs": 70,
+      "durationBand": "ultra-short (<80ms)",
+      "intensity": "medium",
+      "energy": "Round bubble pop with a pitch drop.",
+      "feeling": "Delightful little burst.",
+      "bestContexts": [
+        "add tag/chip",
+        "emoji reaction",
+        "element appears"
+      ],
+      "avoidContexts": [
+        "enterprise tone",
+        "dense repeats"
+      ],
+      "recommendedVolume": 0.38,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "type-key",
+      "file": "assets/sounds/type-key.wav",
+      "format": "wav",
+      "category": "tap",
+      "tone": "neutral",
+      "character": "minimal",
+      "durationMs": 30,
+      "durationBand": "ultra-short (<80ms)",
+      "intensity": "barely-there",
+      "energy": "Tiny key-tick with soft noise.",
+      "feeling": "Mechanical keypress feel.",
+      "bestContexts": [
+        "typing feedback",
+        "code editor",
+        "terminal input"
+      ],
+      "avoidContexts": [
+        "important actions",
+        "errors"
+      ],
+      "recommendedVolume": 0.28,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "refresh",
+      "file": "assets/sounds/refresh.wav",
+      "format": "wav",
+      "category": "transition",
+      "tone": "bright",
+      "character": "clean",
+      "durationMs": 220,
+      "durationBand": "medium (200-500ms)",
+      "intensity": "low",
+      "energy": "Rising sweep-tone.",
+      "feeling": "Refreshed / reloaded.",
+      "bestContexts": [
+        "pull to refresh",
+        "reload data",
+        "sync start"
+      ],
+      "avoidContexts": [
+        "errors",
+        "destructive actions"
+      ],
+      "recommendedVolume": 0.35,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    },
+    {
+      "id": "disabled-blip",
+      "file": "assets/sounds/disabled-blip.wav",
+      "format": "wav",
+      "category": "error",
+      "tone": "dark",
+      "character": "minimal",
+      "durationMs": 90,
+      "durationBand": "short (80-200ms)",
+      "intensity": "low",
+      "energy": "Dull low blip.",
+      "feeling": "'Can't do that'.",
+      "bestContexts": [
+        "disabled control tap",
+        "blocked action",
+        "no-op feedback"
+      ],
+      "avoidContexts": [
+        "success",
+        "navigation"
+      ],
+      "recommendedVolume": 0.32,
+      "source": "SoundWeaver built-in (pre-rendered WAV)",
+      "license": "MIT (bundled, royalty-free)"
+    }
+  ]
+}

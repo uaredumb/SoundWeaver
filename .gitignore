@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts (regenerate with the scripts in /scripts)
+# NOTE: assets/sounds/*.wav and assets/sounds.inline.js ARE committed on purpose
+# so the repo works out of the box.

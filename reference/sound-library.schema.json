@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SoundWeaver Sound Library Manifest",
+  "type": "object",
+  "required": ["manifestVersion", "sounds"],
+  "properties": {
+    "manifestVersion": { "type": "string" },
+    "description": { "type": "string" },
+    "labelingGuide": { "type": "object" },
+    "sounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id", "file", "format", "category", "tone", "character",
+          "durationMs", "intensity", "energy", "feeling",
+          "bestContexts", "avoidContexts", "recommendedVolume"
+        ],
+        "properties": {
+          "id": { "type": "string", "description": "Unique, kebab-case identifier used in code." },
+          "file": { "type": "string", "description": "Real path to the audio asset, relative to the skill root." },
+          "format": { "type": "string", "enum": ["mp3", "ogg", "wav", "webm", "aac"] },
+          "category": { "type": "string", "description": "Primary interaction class (click, hover, success, error, etc.)." },
+          "tone": { "type": "string", "description": "Timbral tone: soft, sharp, warm, bright, dark, neutral, crisp, muted." },
+          "character": { "type": "string", "description": "Design character: subtle, impactful, clean, premium, minimal, playful, etc." },
+          "durationMs": { "type": "number", "minimum": 1 },
+          "durationBand": { "type": "string" },
+          "intensity": { "type": "string", "enum": ["barely-there", "low", "medium", "medium-high", "high"] },
+          "energy": { "type": "string", "description": "Plain-language description of the sound's physical energy/shape." },
+          "feeling": { "type": "string", "description": "Emotional/experiential impression conveyed to the user." },
+          "bestContexts": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "avoidContexts": { "type": "array", "items": { "type": "string" } },
+          "recommendedVolume": { "type": "number", "minimum": 0, "maximum": 1 },
+          "loudnessLUFS": { "type": "number" },
+          "tags": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}
