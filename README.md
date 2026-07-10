@@ -22,19 +22,13 @@ Or install it as a Claude Code plugin — see [Install as a Claude Code plugin](
 
 ## Demo
 
-**[uaredumb.github.io/SoundWeaver](https://uaredumb.github.io/SoundWeaver/)** — the full landing
-page, with an interactive board that loads every sound from `reference/sound-library.json` and
-plays the real files, grouped by category.
-
-Or open [`test.html`](./test.html) locally for a bare-bones click-to-play grid of all 52 sounds
+Open [`test.html`](./test.html) locally to hear all 52 sounds on a labeled grid
 with a volume slider and mute.
 
-`index.html` fetches `reference/sound-library.json` at runtime, which browsers block under the
-`file://` protocol. To preview it locally, serve the repo over http instead:
-
-```bash
-node scripts/dev-server.mjs   # http://localhost:8080
-```
+The full marketing/demo site (interactive sound board grouped by category, usage
+snippets, install guide) lives in the separate
+[`soundweaver-site`](https://github.com/uaredumb/soundweaver-site) repo, kept
+apart from this one so this repo stays a clean, installable skill package.
 
 ## Install as a Claude Code plugin
 
@@ -90,7 +84,6 @@ muteBtn.addEventListener("click", () => sfx.toggleMute());
 
 | Path | What it is |
 |---|---|
-| `index.html` | The landing page / interactive sound board (GitHub Pages) |
 | `assets/sounds/*.wav` | 52 real, pre-rendered sound files |
 | `assets/sounds.inline.js` | `SOUND_MAP` + `VOLUME_MAP` (base64, self-contained) |
 | `assets/useSound.jsx` | React `SoundProvider` + `useSound` + `useSoundControls` |
