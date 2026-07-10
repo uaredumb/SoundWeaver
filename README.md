@@ -15,16 +15,18 @@ integration.
 ## Get it
 
 ```bash
-git clone https://github.com/uraredumb/SoundWeaver.git
+git clone https://github.com/uaredumb/SoundWeaver.git
 ```
 
 ## Demo
 
-**Live:** https://uraredumb.github.io/SoundWeaver/test.html
-(enable GitHub Pages → deploy from `main` to turn this on)
-
-Or open [`test.html`](./test.html) locally to hear all 52 sounds on a labeled grid
+Open [`test.html`](./test.html) locally to hear all 52 sounds on a labeled grid
 with a volume slider and mute.
+
+A full marketing/demo site (interactive sound board grouped by category, usage
+snippets, install guide) lives in the separate
+[`soundweaver-site`](https://github.com/uaredumb/soundweaver-site) repo, kept
+apart from this one so this repo stays a clean, installable skill package.
 
 ## Quick start (React)
 
