@@ -18,15 +18,36 @@ integration.
 git clone https://github.com/uaredumb/SoundWeaver.git
 ```
 
+Or install it as a Claude Code plugin — see [Install as a Claude Code plugin](#install-as-a-claude-code-plugin) below.
+
 ## Demo
 
-Open [`test.html`](./test.html) locally to hear all 52 sounds on a labeled grid
+**[uaredumb.github.io/SoundWeaver](https://uaredumb.github.io/SoundWeaver/)** — the full landing
+page, with an interactive board that loads every sound from `reference/sound-library.json` and
+plays the real files, grouped by category.
+
+Or open [`test.html`](./test.html) locally for a bare-bones click-to-play grid of all 52 sounds
 with a volume slider and mute.
 
-A full marketing/demo site (interactive sound board grouped by category, usage
-snippets, install guide) lives in the separate
-[`soundweaver-site`](https://github.com/uaredumb/soundweaver-site) repo, kept
-apart from this one so this repo stays a clean, installable skill package.
+`index.html` fetches `reference/sound-library.json` at runtime, which browsers block under the
+`file://` protocol. To preview it locally, serve the repo over http instead:
+
+```bash
+node scripts/dev-server.mjs   # http://localhost:8080
+```
+
+## Install as a Claude Code plugin
+
+```
+/plugin marketplace add uaredumb/SoundWeaver
+/plugin install soundweaver@uaredumb
+```
+
+This registers the `uaredumb` marketplace (defined in
+[`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json)) and installs the
+`soundweaver` plugin (defined in [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json)),
+which wraps the root [`SKILL.md`](./SKILL.md) so Claude Code picks it up automatically for
+audio-UX work.
 
 ## Quick start (React)
 
@@ -69,6 +90,7 @@ muteBtn.addEventListener("click", () => sfx.toggleMute());
 
 | Path | What it is |
 |---|---|
+| `index.html` | The landing page / interactive sound board (GitHub Pages) |
 | `assets/sounds/*.wav` | 52 real, pre-rendered sound files |
 | `assets/sounds.inline.js` | `SOUND_MAP` + `VOLUME_MAP` (base64, self-contained) |
 | `assets/useSound.jsx` | React `SoundProvider` + `useSound` + `useSoundControls` |
@@ -78,6 +100,8 @@ muteBtn.addEventListener("click", () => sfx.toggleMute());
 | `test.html` | Click-to-play board for every sound |
 | `scripts/` | Regenerate sounds, manifest, inline map, and test page |
 | `SKILL.md` | Claude / Claude Code skill definition |
+| `.claude-plugin/plugin.json` | Plugin manifest (wraps `SKILL.md` for Claude Code) |
+| `.claude-plugin/marketplace.json` | Marketplace catalog (`uaredumb`) so the plugin is installable |
 
 ## The 52 sounds
 

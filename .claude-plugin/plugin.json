@@ -1,0 +1,20 @@
+{
+  "name": "soundweaver",
+  "description": "Adds high-quality, contextual sound effects to web projects. Ships 52 ready-to-play, self-contained UI sounds (real WAV files + inline base64) plus a richly labeled library so Claude can pick the right sound per interaction. Plays only real, pre-rendered audio -- no runtime synthesis, no Tone.js, no Web Audio oscillators.",
+  "version": "2.0.0",
+  "author": {
+    "name": "uaredumb"
+  },
+  "homepage": "https://uaredumb.github.io/SoundWeaver/",
+  "repository": "https://github.com/uaredumb/SoundWeaver",
+  "license": "MIT",
+  "keywords": [
+    "sound effects",
+    "ui sounds",
+    "audio ux",
+    "useSound",
+    "react hook",
+    "microinteractions"
+  ],
+  "skills": ["./"]
+}
